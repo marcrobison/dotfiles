@@ -31,6 +31,10 @@
 !/.config/calcurse/hooks/post-save
 !/.config/calcurse/hooks/pre-load
 
+!/.config/elecwhat/
+/.config/elecwhat/*
+!/.config/elecwhat/config.json
+
 /.local/*
 !/.local/share/
 /.local/share/*

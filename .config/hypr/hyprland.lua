@@ -46,7 +46,11 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("[workspace 5 silent]" .. "grok-bot")
 	hl.exec_cmd("[workspace 8 silent]" .. terminal .. " neomutt")
 	hl.exec_cmd("[workspace 9 silent]" .. browser .. " -P calendar https://calendar.google.com/calendar/r/week")
-	hl.exec_cmd("[workspace 10 silent]" .. "elecwhat")
+	-- Wait for the network: elecwhat hangs on a blank page if started offline
+	hl.exec_cmd(
+		"[workspace 10 silent]"
+			.. "sh -c '/usr/lib/systemd/systemd-networkd-wait-online --any -o routable --timeout=300; exec elecwhat'"
+	)
 	hl.exec_cmd("waybar & hyprpaper")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("hyprlauncher -d")
